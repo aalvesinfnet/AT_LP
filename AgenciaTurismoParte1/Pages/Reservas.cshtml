@@ -1,0 +1,50 @@
+@page
+@model ReservasModel
+@{
+    ViewData["Title"] = "Reserva de demonstração";
+}
+<h1>Reserva de demonstração</h1>
+
+@if (Model.Confirmacao is not null)
+{
+    <p role="status">@Model.Confirmacao</p>
+}
+@if (Model.Pacote is { } pacote)
+{
+    <h2>@pacote.Titulo</h2>
+    <p>Saída em @pacote.DataInicio.ToString("dd/MM/yyyy") · Vagas restantes: @Model.Vagas</p>
+    <form method="post">
+        <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+        <div class="mb-3">
+            <label asp-for="ClienteId" class="form-label">Cliente</label>
+            <select asp-for="ClienteId" class="form-select">
+                <option value="">Selecione</option>
+                @foreach (var cliente in Model.Clientes)
+                {
+                    <option value="@cliente.Id">@cliente.Nome</option>
+                }
+            </select>
+            <span asp-validation-for="ClienteId" class="text-danger"></span>
+        </div>
+        <button type="submit" class="btn btn-primary">Tentar reservar</button>
+    </form>
+}
+else
+{
+    <p>Nenhum pacote de demonstração está cadastrado.</p>
+}
+
+<h2 class="mt-4">Registro em memória</h2>
+@if (Model.LogsEmMemoria.Count == 0)
+{
+    <p>Nenhuma reserva registrada nesta execução.</p>
+}
+else
+{
+    <ul>
+        @foreach (var mensagem in Model.LogsEmMemoria)
+        {
+            <li>@mensagem</li>
+        }
+    </ul>
+}

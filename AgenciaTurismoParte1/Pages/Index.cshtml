@@ -1,0 +1,36 @@
+@page
+@model IndexModel
+@using System.Globalization
+@{
+    ViewData["Title"] = "Calcular diária e reserva";
+    var cultura = CultureInfo.GetCultureInfo("pt-BR");
+}
+
+<h1>Calcular diária e reserva</h1>
+<form method="post">
+    <div class="mb-3">
+        <label asp-for="Preco" class="form-label"></label>
+        <input asp-for="Preco" inputmode="decimal" class="form-control" />
+        <span asp-validation-for="Preco" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="QuantidadeDiarias" class="form-label"></label>
+        <input asp-for="QuantidadeDiarias" min="1" class="form-control" />
+        <span asp-validation-for="QuantidadeDiarias" class="text-danger"></span>
+    </div>
+    <button type="submit" class="btn btn-primary">Calcular</button>
+</form>
+
+@if (Model.PrecoComDesconto is decimal desconto && Model.TotalReserva is decimal total)
+{
+    <dl class="mt-3">
+        <dt>Diária com 10% de desconto</dt>
+        <dd>@desconto.ToString("C", cultura)</dd>
+        <dt>Total pela quantidade de diárias, sem desconto</dt>
+        <dd>@total.ToString("C", cultura)</dd>
+    </dl>
+}
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
