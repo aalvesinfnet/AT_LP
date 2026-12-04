@@ -1,0 +1,52 @@
+﻿@page
+@model CreateReservaModel
+@{
+    ViewData["Title"] = "Cadastrar Reserva";
+}
+
+<h1>Cadastrar Reserva</h1>
+
+@if (Model.MensagemSucesso is not null)
+{
+    <div class="alert alert-success" role="status">@Model.MensagemSucesso</div>
+}
+
+<form method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+
+    <div class="mb-3">
+        <label asp-for="Input.ClienteId" class="form-label">Cliente</label>
+        <select asp-for="Input.ClienteId" class="form-select">
+            <option value="">Selecione um cliente</option>
+            @foreach (var cliente in Model.Clientes)
+            {
+                <option value="@cliente.Id">@cliente.Nome (@cliente.Email)</option>
+            }
+        </select>
+        <span asp-validation-for="Input.ClienteId" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Input.PacoteTuristicoId" class="form-label">Pacote Turístico</label>
+        <select asp-for="Input.PacoteTuristicoId" class="form-select">
+            <option value="">Selecione um pacote</option>
+            @foreach (var pacote in Model.Pacotes)
+            {
+                <option value="@pacote.Id">@pacote.Titulo - Saída: @pacote.DataInicio.ToString("dd/MM/yyyy")</option>
+            }
+        </select>
+        <span asp-validation-for="Input.PacoteTuristicoId" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Input.Observacoes" class="form-label">Observações / Solicitações</label>
+        <input asp-for="Input.Observacoes" class="form-control" placeholder="Ex: Quarto próximo à recepção" />
+        <span asp-validation-for="Input.Observacoes" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Confirmar Reserva</button>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

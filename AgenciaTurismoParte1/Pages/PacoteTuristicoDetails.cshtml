@@ -1,0 +1,70 @@
+﻿@page "{id:int}"
+@model PacoteTuristicoDetailsModel
+@{
+    ViewData["Title"] = "Detalhes do Pacote Turístico";
+}
+
+<h1>Detalhes do Pacote Turístico</h1>
+
+@if (Model.Pacote is null)
+{
+    <div class="alert alert-warning" role="alert">
+        Nenhum pacote turístico foi encontrado com o ID informado na URL.
+    </div>
+}
+else
+{
+    <div class="card mb-4">
+        <div class="card-header">
+            <strong>Pacote #@Model.Pacote.Id — @Model.Pacote.Titulo</strong>
+        </div>
+        <div class="card-body">
+            <dl class="row mb-0">
+                <dt class="col-sm-3">Identificador (ID)</dt>
+                <dd class="col-sm-9">@Model.Pacote.Id</dd>
+
+                <dt class="col-sm-3">Título</dt>
+                <dd class="col-sm-9">@Model.Pacote.Titulo</dd>
+
+                <dt class="col-sm-3">Data de Início</dt>
+                <dd class="col-sm-9">@Model.Pacote.DataInicio.ToString("dd/MM/yyyy")</dd>
+
+                <dt class="col-sm-3">Preço da Diária</dt>
+                <dd class="col-sm-9">@Model.Pacote.Preco.ToString("C")</dd>
+
+                <dt class="col-sm-3">Capacidade Máxima</dt>
+                <dd class="col-sm-9">@Model.Pacote.CapacidadeMaxima vagas</dd>
+
+                <dt class="col-sm-3">Reservas Confirmadas</dt>
+                <dd class="col-sm-9">@Model.ReservasConfirmadas / @Model.Pacote.CapacidadeMaxima</dd>
+
+                <dt class="col-sm-3">Destinos Inclusos</dt>
+                <dd class="col-sm-9">
+                    @if (Model.Pacote.Destinos.Count == 0)
+                    {
+                        <span>Nenhum destino vinculado.</span>
+                    }
+                    else
+                    {
+                        <span>@string.Join(", ", Model.Pacote.Destinos.Select(d => $"{d.Nome} ({d.Pais})"))</span>
+                    }
+                </dd>
+            </dl>
+        </div>
+    </div>
+}
+
+@if (Model.TodosPacotes.Count > 0)
+{
+    <h2>Pacotes disponíveis para consulta</h2>
+    <ul>
+        @foreach (var item in Model.TodosPacotes)
+        {
+            <li>
+                <a asp-page="/PacoteTuristicoDetails" asp-route-id="@item.Id">
+                    #@item.Id - @item.Titulo
+                </a>
+            </li>
+        }
+    </ul>
+}

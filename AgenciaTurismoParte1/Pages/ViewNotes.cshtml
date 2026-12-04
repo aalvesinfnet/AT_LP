@@ -1,0 +1,79 @@
+﻿@page
+@model ViewNotesModel
+@{
+    ViewData["Title"] = "Anotações (Arquivos)";
+}
+
+<h1>Sistema de Anotações</h1>
+
+@if (Model.MensagemSucesso is not null)
+{
+    <div class="alert alert-success" role="status">@Model.MensagemSucesso</div>
+}
+
+<form method="post" class="mb-4">
+    <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+
+    <div class="mb-3">
+        <label asp-for="NovaNota.Titulo" class="form-label">Nome do Arquivo</label>
+        <input asp-for="NovaNota.Titulo" class="form-control" placeholder="Ex: roteiro-buzios" />
+        <span asp-validation-for="NovaNota.Titulo" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="NovaNota.Conteudo" class="form-label">Conteúdo da Anotação</label>
+        <textarea asp-for="NovaNota.Conteudo" class="form-control" rows="4" placeholder="Escreva sua anotação aqui..."></textarea>
+        <span asp-validation-for="NovaNota.Conteudo" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Salvar Anotação (.txt)</button>
+</form>
+
+<hr />
+
+<div class="row">
+    <div class="col-md-5">
+        <h2>Arquivos Salvos</h2>
+        @if (Model.ArquivosDisponiveis.Count == 0)
+        {
+            <p>Nenhum arquivo .txt encontrado em <code>wwwroot/files</code>.</p>
+        }
+        else
+        {
+            <ul class="list-group">
+                @foreach (var arquivo in Model.ArquivosDisponiveis)
+                {
+                    var ativo = arquivo == Model.ArquivoSelecionado ? "active" : "";
+                    <li class="list-group-item @ativo">
+                        <a asp-page="/ViewNotes" asp-route-arquivo="@arquivo" class="@(ativo != "" ? "text-white" : "")">
+                            @arquivo
+                        </a>
+                    </li>
+                }
+            </ul>
+        }
+    </div>
+
+    <div class="col-md-7">
+        <h2>Conteúdo do Arquivo</h2>
+        @if (Model.ConteudoSelecionado is null)
+        {
+            <p>Selecione um arquivo na lista ao lado para visualizar o conteúdo.</p>
+        }
+        else
+        {
+            <div class="card">
+                <div class="card-header">
+                    <strong>@Model.ArquivoSelecionado</strong>
+                </div>
+                <div class="card-body">
+                    <pre class="mb-0" style="white-space: pre-wrap;">@Model.ConteudoSelecionado</pre>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,46 @@
+﻿@page
+@model CreatePacoteTuristicoModel
+@{
+    ViewData["Title"] = "Cadastrar Pacote Turístico";
+}
+
+<h1>Cadastrar Pacote Turístico</h1>
+
+@if (Model.MensagemSucesso is not null)
+{
+    <div class="alert alert-success" role="status">@Model.MensagemSucesso</div>
+}
+
+<form method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+
+    <div class="mb-3">
+        <label asp-for="Input.Titulo" class="form-label">Título do Pacote</label>
+        <input asp-for="Input.Titulo" class="form-control" placeholder="Ex: Fim de semana em Búzios" />
+        <span asp-validation-for="Input.Titulo" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Input.DataInicio" class="form-label">Data de Início</label>
+        <input asp-for="Input.DataInicio" class="form-control" />
+        <span asp-validation-for="Input.DataInicio" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Input.CapacidadeMaxima" class="form-label">Capacidade Máxima</label>
+        <input asp-for="Input.CapacidadeMaxima" class="form-control" />
+        <span asp-validation-for="Input.CapacidadeMaxima" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Input.Preco" class="form-label">Preço da Diária (R$)</label>
+        <input asp-for="Input.Preco" class="form-control" step="0.01" />
+        <span asp-validation-for="Input.Preco" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Cadastrar Pacote</button>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
