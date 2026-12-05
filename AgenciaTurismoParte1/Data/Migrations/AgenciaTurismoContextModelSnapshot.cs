@@ -32,11 +32,13 @@ namespace AgenciaTurismoParte1.Data.Migrations
 
                     b.Property<string>("Email")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(150)
+                        .HasColumnType("nvarchar(150)");
 
                     b.Property<string>("Nome")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
 
                     b.HasKey("Id");
 
@@ -53,15 +55,17 @@ namespace AgenciaTurismoParte1.Data.Migrations
 
                     b.Property<string>("Nome")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
 
                     b.Property<string>("Pais")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
 
                     b.HasKey("Id");
 
-                    b.ToTable("Destino");
+                    b.ToTable("Destinos");
                 });
 
             modelBuilder.Entity("AgenciaTurismoParte1.Models.PacoteTuristico", b =>
@@ -84,7 +88,8 @@ namespace AgenciaTurismoParte1.Data.Migrations
 
                     b.Property<string>("Titulo")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(150)
+                        .HasColumnType("nvarchar(150)");
 
                     b.HasKey("Id");
 
@@ -123,12 +128,12 @@ namespace AgenciaTurismoParte1.Data.Migrations
                     b.Property<int>("DestinosId")
                         .HasColumnType("int");
 
-                    b.Property<int>("PacoteTuristicoId")
+                    b.Property<int>("PacotesId")
                         .HasColumnType("int");
 
-                    b.HasKey("DestinosId", "PacoteTuristicoId");
+                    b.HasKey("DestinosId", "PacotesId");
 
-                    b.HasIndex("PacoteTuristicoId");
+                    b.HasIndex("PacotesId");
 
                     b.ToTable("DestinoPacoteTuristico");
                 });
@@ -142,7 +147,7 @@ namespace AgenciaTurismoParte1.Data.Migrations
                         .IsRequired();
 
                     b.HasOne("AgenciaTurismoParte1.Models.PacoteTuristico", "PacoteTuristico")
-                        .WithMany()
+                        .WithMany("Reservas")
                         .HasForeignKey("PacoteTuristicoId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -162,12 +167,17 @@ namespace AgenciaTurismoParte1.Data.Migrations
 
                     b.HasOne("AgenciaTurismoParte1.Models.PacoteTuristico", null)
                         .WithMany()
-                        .HasForeignKey("PacoteTuristicoId")
+                        .HasForeignKey("PacotesId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });
 
             modelBuilder.Entity("AgenciaTurismoParte1.Models.Cliente", b =>
+                {
+                    b.Navigation("Reservas");
+                });
+
+            modelBuilder.Entity("AgenciaTurismoParte1.Models.PacoteTuristico", b =>
                 {
                     b.Navigation("Reservas");
                 });
