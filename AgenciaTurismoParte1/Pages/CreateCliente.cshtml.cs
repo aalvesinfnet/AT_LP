@@ -48,6 +48,7 @@ public class CreateClienteModel(AgenciaTurismoContext contexto, RegistroOperacoe
         contexto.Clientes.Add(novoCliente);
         await contexto.SaveChangesAsync();
 
+        // Parte 1.2: envia o registro do cadastro ao mesmo delegate multicast usado pelas reservas.
         registro.Registrar($"Cliente '{novoCliente.Nome}' (ID {novoCliente.Id}) cadastrado.");
         MensagemSucesso = $"Cliente '{novoCliente.Nome}' cadastrado com sucesso! (ID: {novoCliente.Id})";
 

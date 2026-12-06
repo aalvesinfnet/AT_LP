@@ -32,6 +32,7 @@ public class ReservasModel(AgenciaTurismoContext contexto, ReservaService servic
             return Page();
         }
 
+        // Parte 1.4: o serviço confere a lotação antes de gravar; a página apresenta a mensagem se a tentativa for recusada.
         var erro = await servico.ReservarAsync(clienteId, Pacote.Id);
         if (erro is not null)
         {
@@ -50,6 +51,7 @@ public class ReservasModel(AgenciaTurismoContext contexto, ReservaService servic
         Clientes = await contexto.Clientes.AsNoTracking().OrderBy(cliente => cliente.Nome).ToListAsync();
         Vagas = Pacote is null ? 0 : Pacote.CapacidadeMaxima -
             await contexto.Reservas.CountAsync(reserva => reserva.PacoteTuristicoId == Pacote.Id);
+        // Parte 1.2: consulta as mensagens mantidas pelo mesmo serviço que recebeu os registros.
         LogsEmMemoria = registro.ConsultarMemoria();
     }
 }

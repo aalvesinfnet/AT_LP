@@ -13,6 +13,7 @@ public class IndexModel(AgenciaTurismoContext contexto) : PageModel
 
     public async Task OnGetAsync()
     {
+        // Etapa 11 — listagem: a consulta traz apenas os campos da tabela e a contagem de pacotes por destino.
         Destinos = await contexto.Destinos.OrderBy(d => d.Pais).ThenBy(d => d.Nome)
             .Select(d => new Linha(d.Id, d.Nome, d.Pais, d.Pacotes.Count)).ToListAsync();
     }

@@ -1,5 +1,6 @@
 @model AgenciaTurismoParte1.Models.Destino
 <div class="mb-3">
+    @* Etapa 11: asp-for vincula os campos ao destino e asp-validation-for mostra os erros de cada propriedade. *@
     <label asp-for="Nome" class="form-label">Cidade</label>
     <input asp-for="Nome" class="form-control" maxlength="100" />
     <span asp-validation-for="Nome" class="text-danger"></span>

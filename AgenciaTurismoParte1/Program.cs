@@ -6,10 +6,12 @@ var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddRazorPages();
+// Etapa 11: as páginas do CRUD recebem este contexto por injeção e usam a conexão SQL Server configurada.
 builder.Services.AddDbContext<AgenciaTurismoContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")
         ?? throw new InvalidOperationException("Configure DefaultConnection.")));
 builder.Services.AddScoped<ReservaService>();
+// Parte 1.2: uma instância compartilhada preserva o log em memória entre requisições.
 builder.Services.AddSingleton<RegistroOperacoes>();
 
 var app = builder.Build();

@@ -5,6 +5,7 @@
 }
 <h1>Cadastrar destino</h1>
 <form method="post" class="col-md-6">
+    @* Etapa 11: o cadastro reutiliza os campos de destino e envia os valores ao OnPostAsync. *@
     <partial name="_Campos" for="Destino" />
     <button type="submit" class="btn btn-primary">Salvar</button>
     <a asp-page="./Index" class="btn btn-link">Cancelar</a>

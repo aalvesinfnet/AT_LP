@@ -54,6 +54,7 @@ public class CreatePacoteTuristicoModel(AgenciaTurismoContext contexto, Registro
         contexto.PacotesTuristicos.Add(novoPacote);
         await contexto.SaveChangesAsync();
 
+        // Parte 1.2: o cadastro do pacote também utiliza os três destinos de log.
         registro.Registrar($"Pacote turístico '{novoPacote.Titulo}' (ID {novoPacote.Id}) cadastrado.");
         MensagemSucesso = $"Pacote '{novoPacote.Titulo}' cadastrado com sucesso! (ID: {novoPacote.Id})";
 

@@ -30,14 +30,18 @@ public class IndexModel : PageModel
             return Page();
         }
 
+        // Partes 1.1 e 1.3: o mesmo preço informado no formulário alimenta os dois cálculos.
         var preco = decimal.Parse(Preco.Replace(',', '.'), CultureInfo.InvariantCulture);
+        // O segundo parâmetro da Func é int; valide o limite antes de converter a diária para centavos.
         if (preco * 100m > int.MaxValue)
         {
             ModelState.AddModelError(nameof(Preco), "A diária deve ser de até R$ 21.474.836,47.");
             return Page();
         }
 
+        // Invoca o delegate personalizado com o preço original.
         PrecoComDesconto = CalculosPacote.AplicarDesconto(preco);
+        // A lambda calcula o total da estadia pelo preço original da diária.
         TotalReserva = CalculosPacote.CalcularTotal(diarias, (int)(preco * 100m));
         return Page();
     }

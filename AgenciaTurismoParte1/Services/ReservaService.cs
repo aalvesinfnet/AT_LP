@@ -39,6 +39,7 @@ public class ReservaService(AgenciaTurismoContext contexto, RegistroOperacoes re
             DataReserva = DateTime.Now
         };
 
+        // Parte 1.4: inscreve o método do console antes de conferir a capacidade da nova reserva.
         tentativa.CapacityReached += registro.LogToConsole;
         if (tentativa.UltrapassaCapacidade(await reservas.CountAsync(), pacote))
         {
@@ -49,6 +50,7 @@ public class ReservaService(AgenciaTurismoContext contexto, RegistroOperacoes re
         await contexto.SaveChangesAsync();
         await transacao.CommitAsync();
 
+        // Parte 1.2: registra a criação nos três destinos somente depois que o banco confirma a transação.
         registro.Registrar($"Reserva {tentativa.Id} criada para o pacote {pacote.Titulo}.");
         return null;
     }

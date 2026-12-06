@@ -3,6 +3,7 @@
 @{ ViewData["Title"] = "Excluir destino"; }
 <h1>Excluir destino</h1>
 <p>Deseja excluir <strong>@Model.Destino.Nome (@Model.Destino.Pais)</strong>?</p>
+@* Etapa 11: a confirmação informa quantos pacotes perderão o vínculo se a exclusão for enviada. *@
 @if (Model.Destino.Pacotes.Count != 0)
 {
     <p class="alert alert-warning">Este destino será removido de @Model.Destino.Pacotes.Count pacote(s). Os pacotes e suas reservas serão mantidos.</p>

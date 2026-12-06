@@ -13,6 +13,7 @@
 {
     <h2>@pacote.Titulo</h2>
     <p>Saída em @pacote.DataInicio.ToString("dd/MM/yyyy") · Vagas restantes: @Model.Vagas</p>
+    @* Parte 1.4: após ocupar a última vaga, tente reservar com outro cliente para acionar o alerta. *@
     <form method="post">
         <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
         <div class="mb-3">
@@ -35,6 +36,7 @@ else
 }
 
 <h2 class="mt-4">Registro em memória</h2>
+@* Parte 1.2: esta lista mostra a saída do LogToMemory do processo atual. *@
 @if (Model.LogsEmMemoria.Count == 0)
 {
     <p>Nenhuma reserva registrada nesta execução.</p>

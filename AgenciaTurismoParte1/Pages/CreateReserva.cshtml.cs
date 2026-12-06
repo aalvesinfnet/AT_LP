@@ -50,6 +50,7 @@ public class CreateReservaModel(
             return Page();
         }
 
+        // Parte 1.4: o cadastro completo usa a mesma conferência de capacidade da página de demonstração.
         var erro = await reservaService.ReservarAsync(clienteId, pacoteId);
         if (erro is not null)
         {
@@ -57,6 +58,7 @@ public class CreateReservaModel(
             return Page();
         }
 
+        // Parte 1.2: a observação também é enviada ao console, ao arquivo e à memória.
         registro.Registrar($"Observação da reserva (Cliente {clienteId} / Pacote {pacoteId}): {Input.Observacoes.Trim()}");
         MensagemSucesso = "Reserva cadastrada com sucesso!";
         return RedirectToPage();

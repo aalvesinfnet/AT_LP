@@ -5,6 +5,7 @@
 }
 <h1>Editar destino</h1>
 <form method="post" class="col-md-6">
+    @* Etapa 11: os mesmos campos do cadastro exibem os valores atuais do destino identificado pela rota. *@
     <partial name="_Campos" for="Destino" />
     <button type="submit" class="btn btn-primary">Salvar</button>
     <a asp-page="./Index" class="btn btn-link">Cancelar</a>

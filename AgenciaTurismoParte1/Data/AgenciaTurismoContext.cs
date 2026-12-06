@@ -6,6 +6,7 @@ namespace AgenciaTurismoParte1.Data;
 public class AgenciaTurismoContext(DbContextOptions<AgenciaTurismoContext> options) : DbContext(options)
 {
     public DbSet<Cliente> Clientes => Set<Cliente>();
+    // Etapa 11: o CRUD usa este conjunto para consultar e gravar destinos no banco.
     public DbSet<Destino> Destinos => Set<Destino>();
     public DbSet<PacoteTuristico> PacotesTuristicos => Set<PacoteTuristico>();
     public DbSet<Reserva> Reservas => Set<Reserva>();

@@ -14,6 +14,7 @@ else
     <table class="table">
         <thead><tr><th>Pacote</th><th>Saída</th><th>Diária</th></tr></thead>
         <tbody>
+        @* Etapa 11: cada pacote relacionado aparece com link, data de saída e diária formatada em reais. *@
         @foreach (var pacote in Model.Destino.Pacotes)
         {
             <tr>

@@ -13,6 +13,7 @@ else
         <table class="table table-striped">
             <thead><tr><th>Cidade</th><th>País</th><th>Pacotes associados</th><th>Ações</th></tr></thead>
             <tbody>
+            @* Etapa 11: cada linha usa o ID do destino nos links de consulta, edição e exclusão. *@
             @foreach (var destino in Model.Destinos)
             {
                 <tr>
