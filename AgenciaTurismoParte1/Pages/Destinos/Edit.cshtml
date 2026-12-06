@@ -1,0 +1,14 @@
+@page "{id:int}"
+@model AgenciaTurismoParte1.Pages.Destinos.EditModel
+@{
+    ViewData["Title"] = "Editar destino";
+}
+<h1>Editar destino</h1>
+<form method="post" class="col-md-6">
+    <partial name="_Campos" for="Destino" />
+    <button type="submit" class="btn btn-primary">Salvar</button>
+    <a asp-page="./Index" class="btn btn-link">Cancelar</a>
+</form>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

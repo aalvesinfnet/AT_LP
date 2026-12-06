@@ -1,0 +1,29 @@
+@page "{id:int}"
+@using System.Globalization
+@model AgenciaTurismoParte1.Pages.Destinos.DetailsModel
+@{ ViewData["Title"] = Model.Destino.Nome; }
+<h1>@Model.Destino.Nome</h1>
+<p>País: @Model.Destino.Pais</p>
+<h2>Pacotes que incluem este destino</h2>
+@if (Model.Destino.Pacotes.Count == 0)
+{
+    <p>Nenhum pacote associado.</p>
+}
+else
+{
+    <table class="table">
+        <thead><tr><th>Pacote</th><th>Saída</th><th>Diária</th></tr></thead>
+        <tbody>
+        @foreach (var pacote in Model.Destino.Pacotes)
+        {
+            <tr>
+                <td><a asp-page="/PacoteTuristicoDetails" asp-route-id="@pacote.Id">@pacote.Titulo</a></td>
+                <td>@pacote.DataInicio.ToString("dd/MM/yyyy")</td>
+                <td>@pacote.Preco.ToString("C", CultureInfo.GetCultureInfo("pt-BR"))</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}
+<a asp-page="./Edit" asp-route-id="@Model.Destino.Id" class="btn btn-primary">Editar destino</a>
+<a asp-page="./Index" class="btn btn-link">Voltar aos destinos</a>

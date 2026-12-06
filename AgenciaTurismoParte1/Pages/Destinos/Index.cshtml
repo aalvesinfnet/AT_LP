@@ -1,0 +1,27 @@
+@page
+@model AgenciaTurismoParte1.Pages.Destinos.IndexModel
+@{ ViewData["Title"] = "Destinos"; }
+<h1>Destinos</h1>
+<p><a asp-page="./Create" class="btn btn-primary">Cadastrar destino</a></p>
+@if (Model.Destinos.Count == 0)
+{
+    <p>Nenhum destino cadastrado.</p>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-striped">
+            <thead><tr><th>Cidade</th><th>País</th><th>Pacotes associados</th><th>Ações</th></tr></thead>
+            <tbody>
+            @foreach (var destino in Model.Destinos)
+            {
+                <tr>
+                    <td><a asp-page="./Details" asp-route-id="@destino.Id">@destino.Cidade</a></td>
+                    <td>@destino.Pais</td><td>@destino.QuantidadePacotes</td>
+                    <td><a asp-page="./Edit" asp-route-id="@destino.Id">Editar</a> · <a asp-page="./Delete" asp-route-id="@destino.Id">Excluir</a></td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+}

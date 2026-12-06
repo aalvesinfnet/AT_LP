@@ -1,0 +1,13 @@
+@page "{id:int}"
+@model AgenciaTurismoParte1.Pages.Destinos.DeleteModel
+@{ ViewData["Title"] = "Excluir destino"; }
+<h1>Excluir destino</h1>
+<p>Deseja excluir <strong>@Model.Destino.Nome (@Model.Destino.Pais)</strong>?</p>
+@if (Model.Destino.Pacotes.Count != 0)
+{
+    <p class="alert alert-warning">Este destino será removido de @Model.Destino.Pacotes.Count pacote(s). Os pacotes e suas reservas serão mantidos.</p>
+}
+<form method="post">
+    <button class="btn btn-danger" type="submit">Confirmar exclusão</button>
+    <a class="btn btn-link" asp-page="./Index">Cancelar</a>
+</form>
